@@ -1,0 +1,48 @@
+{
+  "name": "ryichie-bulk-messenger-desktop",
+  "version": "1.0.0",
+  "description": "Windows desktop client for the hosted RYICHIE BULK MESSENGER",
+  "main": "main.js",
+  "author": "RYICHIE TECH",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.ryichietech.bulkmessenger",
+    "productName": "RYICHIE BULK MESSENGER",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "config.html",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "RYICHIE-BULK-MESSENGER-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "RYICHIE BULK MESSENGER",
+      "deleteAppDataOnUninstall": false
+    }
+  }
+}

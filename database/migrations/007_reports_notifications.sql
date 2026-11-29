@@ -1,0 +1,24 @@
+SET NAMES utf8mb4;
+CREATE TABLE notifications (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ tenant_id BIGINT UNSIGNED NOT NULL,
+ user_id BIGINT UNSIGNED NULL,
+ type VARCHAR(40) NOT NULL,
+ title VARCHAR(150) NOT NULL,
+ body VARCHAR(500) NOT NULL,
+ link VARCHAR(255) NULL,
+ read_at DATETIME NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ KEY idx_notify_user (tenant_id,user_id,read_at,created_at),
+ FOREIGN KEY (tenant_id) REFERENCES tenants(id) ON DELETE CASCADE,
+ FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+) ENGINE=InnoDB;
+CREATE TABLE mail_log (
+ id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+ recipient VARCHAR(254) NOT NULL,
+ subject VARCHAR(255) NOT NULL,
+ status ENUM('sent','failed','logged') NOT NULL,
+ error VARCHAR(500) NULL,
+ created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ KEY idx_mail_created(created_at)
+) ENGINE=InnoDB;
