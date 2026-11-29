@@ -1,0 +1,8 @@
+RYICHIE BULK MESSENGER — WINDOWS ONLINE INSTALLER SOURCE
+
+The desktop-app folder contains the Electron Windows installer project.
+The .github/workflows folder contains an automated Windows build workflow.
+
+To create the actual .exe: on Windows 10/11 install Node.js LTS, open PowerShell in desktop-app, run npm install, then npm run dist:win. The resulting installer is in desktop-app\dist.
+
+This environment cannot download Electron build dependencies or run a Windows NSIS build, so this ZIP contains the complete installer source and build workflow, not a precompiled .exe.
